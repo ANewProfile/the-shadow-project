@@ -1,0 +1,129 @@
+<%- include('partials/head') %>
+<section class="page-intro">
+  <h1>Write a letter to students</h1>
+  <p class="lead">Thank you for being here! Students are curious about what your work is really like.</p>
+</section>
+
+<aside class="notice paper" aria-labelledby="how-title">
+  <h2 id="how-title">How this works</h2>
+  <p><strong>Each box below becomes its own paragraph of a letter.</strong> We will put your paragraphs in order, add a greeting at the top and your signature at the bottom, and students will read it just like a real letter. Write the way you would talk to a curious young person. You do not need to be fancy.</p>
+  <p>Boxes marked <span class="req-mark">required</span> are needed. The rest are optional, and any you leave empty are simply skipped. You can preview the finished letter before it is sent.</p>
+  <p><strong>Before you send:</strong> your letter is published on the shelf right away, with your full name, job title and organization (if you add one). There are no accounts, so you cannot edit or remove it yourself afterwards.</p>
+  <p class="small">Please do not include private details such as your phone number, home address, or email.</p>
+</aside>
+
+<% const errorKeys = Object.keys(errors);
+   // Error-summary links must land on something focusable: greeting/sign-off point at their select.
+   const targets = { greeting: 'f-greetingChoice', signoff: 'f-signoffChoice' };
+   const inv = (k) => (errors[k] ? ' aria-invalid="true"' : '');
+   const desc = (k, ...ids) => { if (errors[k]) ids.push('e-' + k); return ids.length ? ' aria-describedby="' + ids.join(' ') + '"' : ''; }; %>
+<% if (errorKeys.length) { %>
+  <div class="error-summary" role="alert" tabindex="-1" id="error-summary">
+    <strong>Almost there!</strong> A few things need another look:
+    <ul>
+      <% errorKeys.forEach(function (k) { %><li><a href="#<%= targets[k] || 'f-' + k %>"><%= errors[k] %></a></li><% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<form class="write-form" method="post" action="/write/preview" novalidate>
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <fieldset class="paper">
+    <legend>About you</legend>
+
+    <div class="row <%= errors.name ? 'has-error' : '' %>">
+      <label for="f-name">Your name <span class="req-mark">required</span></label>
+      <p class="hint" id="h-name">This is how you will sign your letter. It appears in full on the published letter.</p>
+      <input id="f-name" name="name" type="text" maxlength="<%= LIMITS.name %>" value="<%= values.name %>" autocomplete="name" required<%- inv('name') %><%- desc('name', 'h-name') %>>
+      <% if (errors.name) { %><p class="error" id="e-name"><%= errors.name %></p><% } %>
+    </div>
+
+    <div class="row <%= errors.jobTitle ? 'has-error' : '' %>">
+      <label for="f-jobTitle">Job title <span class="req-mark">required</span></label>
+      <p class="hint" id="h-jobTitle">For example, &ldquo;Civil Engineer&rdquo; or &ldquo;Emergency Room Nurse&rdquo;.</p>
+      <input id="f-jobTitle" name="jobTitle" type="text" maxlength="<%= LIMITS.jobTitle %>" value="<%= values.jobTitle %>" required<%- inv('jobTitle') %><%- desc('jobTitle', 'h-jobTitle') %>>
+      <% if (errors.jobTitle) { %><p class="error" id="e-jobTitle"><%= errors.jobTitle %></p><% } %>
+    </div>
+
+    <div class="row <%= errors.field ? 'has-error' : '' %>">
+      <label for="f-field">Field or industry <span class="req-mark">required</span></label>
+      <select id="f-field" name="field" required<%- inv('field') %><%- desc('field') %>>
+        <option value="">Choose one...</option>
+        <% FIELDS.forEach(function (f) { %>
+          <option value="<%= f.slug %>" data-future="<%= f.future %>" <%= values.field === f.slug ? 'selected' : '' %>><%= f.label %></option>
+        <% }) %>
+      </select>
+      <% if (errors.field) { %><p class="error" id="e-field"><%= errors.field %></p><% } %>
+    </div>
+
+    <div class="row two">
+      <div class="<%= errors.organization ? 'has-error' : '' %>">
+        <label for="f-organization">Organization <span class="opt-mark">optional</span></label>
+        <input id="f-organization" name="organization" type="text" maxlength="<%= LIMITS.organization %>" value="<%= values.organization %>"<%- inv('organization') %><%- desc('organization') %>>
+        <% if (errors.organization) { %><p class="error" id="e-organization"><%= errors.organization %></p><% } %>
+      </div>
+      <div class="<%= errors.years ? 'has-error' : '' %>">
+        <label for="f-years">Years in the field <span class="opt-mark">optional</span></label>
+        <input id="f-years" name="years" type="number" min="0" max="<%= LIMITS.yearsMax %>" inputmode="numeric" value="<%= values.years %>"<%- inv('years') %><%- desc('years') %>>
+        <% if (errors.years) { %><p class="error" id="e-years"><%= errors.years %></p><% } %>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="paper">
+    <legend>How your letter begins and ends</legend>
+
+    <div class="row <%= errors.greeting ? 'has-error' : '' %>">
+      <label for="f-greetingChoice">Greeting</label>
+      <select id="f-greetingChoice" name="greetingChoice"<%- inv('greeting') %><%- desc('greeting', 'greeting-preview') %>>
+        <% GREETINGS.forEach(function (g) { %>
+          <option value="<%= g.value %>" <%= values.greetingChoice === g.value ? 'selected' : '' %>><%= g.label %></option>
+        <% }) %>
+      </select>
+      <div class="custom" data-custom-for="greetingChoice">
+        <label for="f-greetingCustom" class="sr">Your own greeting</label>
+        <input id="f-greetingCustom" name="greetingCustom" type="text" maxlength="<%= LIMITS.greetingCustom %>" value="<%= values.greetingCustom %>" placeholder="Dear curious minds,"<%- inv('greeting') %><%- desc('greeting') %>>
+      </div>
+      <p class="hint" id="greeting-preview" data-preview-for="greeting"></p>
+      <% if (errors.greeting) { %><p class="error" id="e-greeting"><%= errors.greeting %></p><% } %>
+    </div>
+
+    <div class="row <%= errors.signoff ? 'has-error' : '' %>">
+      <label for="f-signoffChoice">Sign-off <span class="hint-inline">(your name goes underneath)</span></label>
+      <select id="f-signoffChoice" name="signoffChoice"<%- inv('signoff') %><%- desc('signoff') %>>
+        <% SIGNOFFS.forEach(function (s) { %>
+          <option value="<%= s.value %>" <%= values.signoffChoice === s.value ? 'selected' : '' %>><%= s.label %></option>
+        <% }) %>
+      </select>
+      <div class="custom" data-custom-for="signoffChoice">
+        <label for="f-signoffCustom" class="sr">Your own sign-off</label>
+        <input id="f-signoffCustom" name="signoffCustom" type="text" maxlength="<%= LIMITS.signoffCustom %>" value="<%= values.signoffCustom %>" placeholder="Cheering you on,"<%- inv('signoff') %><%- desc('signoff') %>>
+      </div>
+      <% if (errors.signoff) { %><p class="error" id="e-signoff"><%= errors.signoff %></p><% } %>
+    </div>
+  </fieldset>
+
+  <fieldset class="paper">
+    <legend>Your paragraphs</legend>
+    <p class="hint">Each box becomes one paragraph. Press Enter inside a box for a line break.</p>
+    <% PARAGRAPHS.forEach(function (p, i) { const k = 'p_' + p.key; %>
+      <div class="row para <%= errors[k] ? 'has-error' : '' %>">
+        <label for="f-<%= k %>"><span class="para-num"><%= i + 1 %>.</span> <%= p.title %>
+          <% if (p.required) { %><span class="req-mark">required</span><% } else { %><span class="opt-mark">optional</span><% } %></label>
+        <p class="prompt"><%= p.prompt %></p>
+        <p class="hint" id="h-<%= k %>"><%= p.hint %></p>
+        <textarea id="f-<%= k %>" name="<%= k %>" rows="6" maxlength="<%= p.max + 500 %>" <%- inv(k) %><%- desc(k, 'h-' + k, 'c-' + k) %> data-guide="<%= p.guide %>" data-max="<%= p.max %>"><%= values[k] %></textarea>
+        <p class="counter" id="c-<%= k %>" data-counter-for="f-<%= k %>"></p>
+        <% if (errors[k]) { %><p class="error" id="e-<%= k %>"><%= errors[k] %></p><% } %>
+      </div>
+    <% }) %>
+  </fieldset>
+
+  <div class="form-actions">
+    <button class="btn" type="submit">Preview my letter &rarr;</button>
+    <p class="hint">You will review everything before it is sent. Nothing is published until you press &ldquo;Send letter&rdquo;.</p>
+  </div>
+</form>
+<script src="/js/form.js"></script>
+<%- include('partials/foot') %>

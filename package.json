@@ -1,0 +1,19 @@
+{
+  "name": "the-shadow-project",
+  "version": "0.1.0",
+  "description": "The SHADOW Project: Students Hearing About Daily Occupations at Work. Adults write letters about their careers; students read them.",
+  "private": true,
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  }
+}

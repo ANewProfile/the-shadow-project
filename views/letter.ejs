@@ -1,0 +1,33 @@
+<%- include('partials/head') %>
+<p class="crumbs"><a href="/letters">&larr; Back to the letter shelf</a></p>
+<h1 class="letter-title">A letter from <%= firstName(letter.name) %>, <%= letter.jobTitle %></h1>
+<p class="letter-meta"><span class="tag"><%= letter.fieldLabel %></span>
+  <% if (letter.years != null) { %><span class="tag tag-quiet"><%= letter.years %> year<%= letter.years === 1 ? '' : 's' %> in the field</span><% } %>
+  <% if (sample) { %><span class="tag tag-sample">Sample letter</span><% } %></p>
+<% if (sample) { %>
+  <p class="sample-note"><strong>Sample letter.</strong> This is a sample letter written to show how the project works. The writer is not a real person.</p>
+<% } %>
+<div class="letter-sheet">
+  <%- include('partials/letter', { letter }) %>
+</div>
+<div class="preview-actions no-print">
+  <button class="btn btn-quiet" type="button" data-print>Print this letter</button>
+  <a class="btn" href="/letters">Read another letter</a>
+</div>
+
+<section class="more no-print" aria-labelledby="more-title">
+  <% if (related.length) { %>
+    <h2 id="more-title">More letters from <%= field ? field.label : 'this field' %></h2>
+    <ul class="shelf">
+      <% related.forEach(function (l) { %>
+        <li><%- include('partials/envelope', { l }) %></li>
+      <% }) %>
+    </ul>
+    <p class="more-link"><a href="/letters?field=<%= field ? field.slug : "" %>">See every letter in <%= field ? field.label : 'this field' %></a> or <a href="/letters">browse the whole shelf</a>.</p>
+  <% } else { %>
+    <h2 id="more-title">Keep reading</h2>
+    <p>There are no other letters from <%= field ? field.label : 'this field' %> yet. <a href="/letters">Browse the whole shelf</a>.</p>
+  <% } %>
+</section>
+<script src="/js/print.js"></script>
+<%- include('partials/foot') %>

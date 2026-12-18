@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <% const pageDesc = description || 'The SHADOW Project (Students Hearing About Daily Occupations at Work) is a prototype where working adults write guided letters about their jobs and students read them.'; %>
+  <title><%= title %> &middot; The SHADOW Project</title>
+  <meta name="description" content="<%= pageDesc %>">
+  <meta name="theme-color" content="#1f2a44">
+  <meta property="og:site_name" content="The SHADOW Project">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= title %> &middot; The SHADOW Project">
+  <meta property="og:description" content="<%= pageDesc %>">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="<%= title %> &middot; The SHADOW Project">
+  <meta name="twitter:description" content="<%= pageDesc %>">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Homemade+Apple&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">&#9993;</span>
+      <span class="brand-text"><span class="brand-name">The SHADOW Project</span>
+      <span class="brand-sub">Students Hearing About Daily Occupations at Work</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/letters" <%- path.startsWith('/letters') ? 'aria-current="page"' : '' %>>Read letters</a>
+      <a href="/write" <%- path.startsWith('/write') ? 'aria-current="page"' : '' %>>Write a letter</a>
+      <a href="/about" <%- path === '/about' ? 'aria-current="page"' : '' %>>About</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">

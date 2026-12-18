@@ -1,0 +1,12 @@
+<%# Expects `letter`: { greeting, paragraphs[], signoff, name, jobTitle, organization } %>
+<article class="letter">
+  <p class="letter-greeting"><%= letter.greeting %></p>
+  <% letter.paragraphs.forEach(function (text) { %>
+    <p class="letter-para"><%= text %></p>
+  <% }) %>
+  <div class="letter-closing">
+    <p class="letter-signoff"><%= letter.signoff %></p>
+    <p class="letter-signature"><%= letter.name %></p>
+    <p class="letter-byline"><%= letter.jobTitle %><% if (letter.organization) { %><br><%= letter.organization %><% } %></p>
+  </div>
+</article>

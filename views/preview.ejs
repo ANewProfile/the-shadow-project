@@ -1,0 +1,31 @@
+<%- include('partials/head') %>
+<section class="page-intro">
+  <h1>Here is how your letter will look</h1>
+  <p class="lead">This is exactly what students will see. Happy with it? Send it off. Want to change something? Go back and edit. Nothing is saved until you press <strong>Send letter</strong>.</p>
+</section>
+
+<div class="notice paper" role="note">
+  <h2>Before you send</h2>
+  <ul>
+    <li>Your letter is published on the shelf <strong>right away</strong>. Nobody reviews it first.</li>
+    <li>It shows your <strong>full name, job title<%= letter.organization ? ' and organization' : '' %></strong>, exactly as above.</li>
+    <li>There are no accounts, so <strong>you cannot edit or remove it yourself</strong> after sending.</li>
+    <li>Check the text for private details such as a phone number, home address, or email.</li>
+  </ul>
+</div>
+
+<div class="letter-sheet">
+  <%- include('partials/letter', { letter }) %>
+</div>
+
+<div class="preview-actions">
+  <form method="post" action="/write/edit">
+    <%- include('partials/hidden', { values }) %>
+    <button class="btn btn-quiet" type="submit">&larr; Edit my letter</button>
+  </form>
+  <form method="post" action="/write/submit">
+    <%- include('partials/hidden', { values }) %>
+    <button class="btn" type="submit">Send letter &#9993;</button>
+  </form>
+</div>
+<%- include('partials/foot') %>

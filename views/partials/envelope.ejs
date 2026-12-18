@@ -1,0 +1,10 @@
+<%# One envelope card. Expects `l` (a letter record); uses the global firstName and fieldBySlug helpers. %>
+<% const fld = fieldBySlug(l.field) || { label: '' }; %>
+<a class="envelope" href="/letters/<%= l.id %>">
+  <span class="stamp-corner" aria-hidden="true"><%= fld.label.charAt(0) %></span>
+  <span class="env-field"><%= fld.label %></span>
+  <span class="env-title"><%= l.jobTitle %></span>
+  <span class="env-from">A letter from <span class="env-name"><%= firstName(l.name) %></span></span>
+  <% if (l.organization) { %><span class="env-org"><%= l.organization %></span><% } %>
+  <% if (l.sample) { %><span class="env-sample">Sample letter</span><% } %>
+</a>

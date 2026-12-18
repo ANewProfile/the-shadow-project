@@ -1,0 +1,58 @@
+<%- include('partials/head') %>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="eyebrow">Letters from the working world</p>
+    <h1 id="hero-title">What is a workday <em>really</em> like?</h1>
+    <p class="lead">Working adults write a letter about their job: a typical day, how they got there, what is hard, and what they would tell a curious student. Students read the letters on a shelf and find work they had never heard of.</p>
+    <div class="audiences">
+      <div class="audience audience-read">
+        <h2>If you are a student</h2>
+        <p>Pick a field, open an envelope, and read how someone really spends their day.</p>
+        <p class="actions"><a class="btn" href="/letters">Read letters</a></p>
+      </div>
+      <div class="audience audience-write">
+        <h2>If you work for a living</h2>
+        <p>Answer a few guided prompts about your job. Each answer becomes one paragraph. You preview the letter before sending.</p>
+        <p class="actions"><a class="btn btn-alt" href="/write">Write a letter</a></p>
+      </div>
+    </div>
+  </div>
+
+  <% if (featured) { %>
+    <aside class="hero-letter" aria-labelledby="excerpt-title">
+      <h2 id="excerpt-title" class="eyebrow"><%= featured.sample ? 'A sample letter from the shelf' : 'From the shelf' %></h2>
+      <div class="snippet">
+        <p class="snippet-greeting"><%= featured.greeting %></p>
+        <p class="snippet-body"><%= featured.excerpt %></p>
+        <p class="snippet-sign"><%= featured.signature %></p>
+        <p class="snippet-by"><%= featured.jobTitle %><% if (featured.organization) { %>, <%= featured.organization %><% } %></p>
+        <% if (featured.sample) { %><p class="snippet-sample"><strong>Sample letter.</strong> Written to show how the project works; the writer is not a real person.</p><% } %>
+      </div>
+      <p class="snippet-link"><a href="/letters/<%= featured.id %>">Read the whole letter<span class="sr"> from <%= featured.signature %>, <%= featured.jobTitle %></span> &rarr;</a></p>
+    </aside>
+  <% } else { %>
+    <aside class="hero-letter" aria-labelledby="excerpt-title">
+      <h2 id="excerpt-title" class="eyebrow">The shelf</h2>
+      <div class="snippet snippet-empty">
+        <p>No letters have been shared yet. The first one could be yours.</p>
+      </div>
+      <p class="snippet-link"><a href="/write">Write the first letter &rarr;</a></p>
+    </aside>
+  <% } %>
+</section>
+
+<section class="how" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <ol class="steps">
+    <li><strong>Adults write.</strong> A guided form asks about your day, your path, and your advice. Every box becomes one paragraph.</li>
+    <li><strong>We set it as a letter.</strong> Your words go on stationery, addressed to students and signed with your name. You see a preview first.</li>
+    <li><strong>Students read.</strong> They filter by field or search, then read the letter just as it was written.</li>
+  </ol>
+  <% if (counts.real + counts.sample > 0) { %>
+    <p class="count-note">
+      <% if (counts.real > 0) { %>The shelf holds <strong><%= counts.real %></strong> letter<%= counts.real === 1 ? '' : 's' %> from volunteers<% if (counts.sample > 0) { %>, plus <%= counts.sample %> invented sample letter<%= counts.sample === 1 ? '' : 's' %> that show how it works<% } %>.
+      <% } else { %>The shelf currently holds <strong><%= counts.sample %></strong> invented sample letter<%= counts.sample === 1 ? '' : 's' %> that show how the project works. No volunteer has written one yet.<% } %>
+    </p>
+  <% } %>
+</section>
+<%- include('partials/foot') %>

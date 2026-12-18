@@ -1,0 +1,4 @@
+<%# Carries every form value through the preview step. %>
+<% Object.keys(values).forEach(function (k) { %>
+<input type="hidden" name="<%= k %>" value="<%= values[k] %>">
+<% }) %>

@@ -1,0 +1,43 @@
+<%- include('partials/head') %>
+<section class="page-intro">
+  <h1>The Letter Shelf</h1>
+  <p class="lead">Pick an envelope and see what someone's work is really like. Envelopes marked &ldquo;Sample letter&rdquo; are invented examples that show how the project works.</p>
+</section>
+
+<form class="filter paper" method="get" action="/letters" role="search">
+  <div class="filter-field">
+    <label for="q">Search</label>
+    <input id="q" type="search" name="q" value="<%= q %>" maxlength="100" placeholder="A job, a name, or a word...">
+  </div>
+  <div class="filter-field">
+    <label for="field">Field</label>
+    <select id="field" name="field">
+      <option value="">All fields</option>
+      <% FIELDS.forEach(function (f) { %>
+        <option value="<%= f.slug %>" <%= f.slug === fieldSlug ? 'selected' : '' %>><%= f.label %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="filter-actions">
+    <button class="btn" type="submit">Look</button>
+    <% if (q || fieldSlug) { %><a class="btn btn-quiet" href="/letters">Clear</a><% } %>
+  </div>
+</form>
+
+<p class="result-count" role="status" aria-live="polite"><%= letters.length %> letter<%= letters.length === 1 ? '' : 's' %><% if (q) { %> matching &ldquo;<%= q %>&rdquo;<% } %><% if (fieldSlug) { %> in <%= fieldBySlug(fieldSlug).label %><% } %></p>
+
+<% if (letters.length === 0) { %>
+  <div class="empty paper">
+    <p><% if (q || fieldSlug) { %>No letters match<% if (q) { %> &ldquo;<%= q %>&rdquo;<% } %><% if (fieldSlug) { %> in <%= fieldBySlug(fieldSlug).label %><% } %> yet. Try a different word, or <a href="/letters">clear the filters</a>.<% } else { %>The shelf is empty right now.<% } %></p>
+    <p><a href="/write">Know someone who could write a letter?</a></p>
+  </div>
+<% } else { %>
+  <ul class="shelf">
+    <% letters.forEach(function (l) { %>
+      <li>
+        <%- include('partials/envelope', { l }) %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+<%- include('partials/foot') %>
